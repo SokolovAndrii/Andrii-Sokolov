@@ -260,8 +260,8 @@ footer { padding: 30px 0; text-align: center; color: var(--ink-faint); font-size
 <section class="hero">
   <div class="wrap hero-inner">
     <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.available">Open to work · Remote / Kyiv, Ukraine</span></span>
-    <h1 class="title" data-i18n="hero.title">AI Automation Engineer &amp; <span class="grad">LangGraph Systems Builder</span></h1>
-    <p class="subtitle" data-i18n="hero.subtitle">I design and ship production multi-agent AI systems — LangGraph reasoning cores wired to n8n webhooks, Supabase and real business channels.</p>
+    <h1 class="title" data-i18n="hero.title">AI Automation Engineer &amp; <span class="grad">Web &amp; App Developer</span></h1>
+    <p class="subtitle" data-i18n="hero.subtitle">I build AI agents, automations, websites and web apps end-to-end — from the database and backend to a polished, responsive frontend — and ship them to production.</p>
     <p class="lede" data-i18n="hero.lede">Founder and sole engineer of AgentUp — an AI automation platform where I built 10 production AI agents, the full website, every automation and the entire database from scratch.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#agents" data-i18n="hero.cta1">Explore the 10 AI agents →</a>
@@ -344,9 +344,9 @@ footer { padding: 30px 0; text-align: center; color: var(--ink-faint); font-size
       </div>
       <div class="skill-card">
         <div class="ic">🎨</div>
-        <h4 data-i18n="skill.frontend.t">Full-Stack Frontend</h4>
-        <p data-i18n="skill.frontend.d">Hand-coded landing page and client cabinet (no framework): i18n, History-API routing, live Supabase data, billing, realtime chat — plus Docker, Traefik and nginx deploys.</p>
-        <div class="tag-row"><span class="tag">HTML/CSS/JS</span><span class="tag">Docker</span><span class="tag">Traefik</span></div>
+        <h4 data-i18n="skill.frontend.t">Websites &amp; Web Apps</h4>
+        <p data-i18n="skill.frontend.d">Landing pages, business websites and full web apps: Next.js + TypeScript + Tailwind or hand-coded HTML/CSS/JS, i18n, auth, dashboards, payments, realtime chat, animations — deployed on Netlify, Docker, Traefik and nginx.</p>
+        <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">HTML/CSS/JS</span></div>
       </div>
     </div>
   </div>
@@ -364,7 +364,7 @@ footer { padding: 30px 0; text-align: center; color: var(--ink-faint); font-size
       <div class="flagship-top">
         <span class="badge" data-i18n="flag.badge">Live in production</span>
         <h3>AgentUp</h3>
-        <span class="site-link">agentup.agency</span>
+        <a class="site-link" href="https://agentup.agency" target="_blank" rel="noopener">agentup.agency ↗</a>
       </div>
       <p data-i18n="flag.desc">An AI automation platform for businesses. I own the whole stack end-to-end: the LangGraph reasoning core, the n8n webhook layer that carries every channel, the Supabase database, the Chatwoot handoff integration, the deploy infrastructure on a Hetzner VPS, and the full website with a self-service client cabinet.</p>
       <div class="built-grid">
@@ -385,6 +385,14 @@ footer { padding: 30px 0; text-align: center; color: var(--ink-faint); font-size
           <p data-i18n="flag.b4.d">All webhooks, cron jobs, publishing pipelines, notification fan-ins and channel bridges — orchestrated through n8n and the Python core.</p>
         </div>
       </div>
+    </div>
+    <div class="flagship" style="margin-top:22px">
+      <div class="flagship-top">
+        <span class="badge" data-i18n="np.badge">Website</span>
+        <h3>Nice Park</h3>
+        <span class="site-link" data-i18n="np.tag">Next.js · TypeScript · Tailwind · Framer Motion</span>
+      </div>
+      <p data-i18n="np.desc">A conversion-focused landing page for a Kyiv taxi fleet that recruits drivers: animated hero, an interactive earnings calculator, conditions, driver rules, FAQ and a mobile sticky CTA leading to an application form. Built with Next.js 15 (static export) and deployed on Netlify.</p>
     </div>
   </div>
 </section>
@@ -569,12 +577,13 @@ footer { padding: 30px 0; text-align: center; color: var(--ink-faint); font-size
 <section id="contact">
   <div class="wrap">
     <div class="contact-card">
-      <h2 data-i18n="contact.title">Let's build something autonomous</h2>
-      <p data-i18n="contact.sub">Open to AI engineering, automation and agent-development roles — remote or Kyiv-based. Let's talk.</p>
+      <h2 data-i18n="contact.title">Let's build your next project</h2>
+      <p data-i18n="contact.sub">Available for freelance and full-time work: AI agents, automations, websites and web apps — remote or Kyiv-based. Let's talk.</p>
       <div class="contact-links">
         <a href="mailto:anri.sokol.work@gmail.com">✉️ anri.sokol.work@gmail.com</a>
-        <a href="https://t.me/andruha_sokol" target="_blank" rel="noopener">✈️ @andruha_sokol</a>
-        <a href="tel:+380935114098">📞 +380 93 511 40 98</a>
+        <a href="https://t.me/desdrod" target="_blank" rel="noopener">✈️ @desdrod</a>
+        <a href="tel:+380965114098">📞 +380 96 511 40 98</a>
+        <a href="https://wa.me/380935114098" target="_blank" rel="noopener">💬 WhatsApp +380 93 511 40 98</a>
         <a href="https://agentup.agency" target="_blank" rel="noopener">🌐 agentup.agency</a>
       </div>
     </div>
@@ -593,8 +602,8 @@ const I18N = {
   uk: {
     "brand": 'Андрій <span>Соколов</span>',
     "hero.available": "Відкритий до пропозицій · Дистанційно / Київ, Україна",
-    "hero.title": 'Інженер AI-автоматизації та <span class="grad">розробник систем на LangGraph</span>',
-    "hero.subtitle": "Проєктую й запускаю у продакшн мультиагентні AI-системи — ядра міркувань на LangGraph, підключені через вебхуки n8n до Supabase і реальних бізнес-каналів.",
+    "hero.title": 'Інженер AI-автоматизації та <span class="grad">розробник сайтів і застосунків</span>',
+    "hero.subtitle": "Створюю AI-агентів, автоматизації, сайти й вебзастосунки під ключ — від бази даних і бекенду до сучасного адаптивного фронтенду — і запускаю їх у продакшн.",
     "hero.lede": "Засновник і єдиний інженер AgentUp — платформи AI-автоматизації, де я з нуля побудував 10 продакшн AI-агентів, увесь сайт, кожну автоматизацію та всю базу даних.",
     "hero.cta1": "Переглянути 10 AI-агентів →",
     "hero.cta2": "Зв'язатися зі мною",
@@ -630,8 +639,8 @@ const I18N = {
     "skill.identity.d": '"Один мозок, багато каналів" — резолвінг ідентичності, злиття каналів через bridge-токени, дизайн інструментів, захищений від IDOR/prompt-injection, вебхуки з HMAC-підписом і захист від stored-XSS.',
     "skill.llm.t": "Інтеграція LLM",
     "skill.llm.d": "Тірування моделей через OpenRouter (дешева / середня / дорога) з урахуванням вартості, Claude і Gemini, генерація зображень FLUX, веб-пошук Tavily — під складність і бюджет кожної задачі.",
-    "skill.frontend.t": "Full-Stack фронтенд",
-    "skill.frontend.d": "Власноруч написані лендинг і кабінет клієнта (без фреймворку): i18n, роутинг через History API, живі дані Supabase, білінг, чат у реальному часі — плюс Docker, Traefik і деплой на nginx.",
+    "skill.frontend.t": "Сайти та вебзастосунки",
+    "skill.frontend.d": "Лендинги, сайти для бізнесу й повноцінні вебзастосунки: Next.js + TypeScript + Tailwind або чистий HTML/CSS/JS, i18n, авторизація, кабінети, оплати, чат у реальному часі, анімації — деплой на Netlify, Docker, Traefik і nginx.",
     "flag.kicker": "Флагманський проєкт",
     "flag.title": "AgentUp — AI-платформа, яку я побудував повністю сам",
     "flag.sub": "Не навчальний проєкт. Жива платформа з публічним сайтом, кабінетом для платних клієнтів, 10 AI-агентами і спроєктованою мною базою — кожну частину побудував і задеплоїв я.",
@@ -645,6 +654,9 @@ const I18N = {
     "flag.b3.d": "Схема Supabase/PostgreSQL, змодельована з нуля: ліди, контакти, крос-канальна історія, відгуки, база знань і повний аудит-лог.",
     "flag.b4.t": "Кожна автоматизація",
     "flag.b4.d": "Усі вебхуки, крони, пайплайни публікацій, fan-in сповіщення й мости між каналами — оркестровані через n8n і Python-ядро.",
+    "np.badge": "Сайт",
+    "np.tag": "Next.js · TypeScript · Tailwind · Framer Motion",
+    "np.desc": "Лендинг для київського автопарку таксі, що наймає водіїв: анімований перший екран, інтерактивний калькулятор заробітку, умови, правила для водіїв, FAQ і закріплена мобільна кнопка, що веде на анкету. Next.js 15 (статичний експорт), деплой на Netlify.",
     "ag.kicker": "AI-агенти",
     "ag.title": "10 продакшн AI-агентів — повний перерахунок",
     "ag.sub": "Кожен — це ядро міркувань на LangGraph (або AI-агент n8n), досяжне через вебхуки n8n. Разом вони ведуть увесь бізнес — від першого DM до закритого ліда, від контенту до підтримки.",
@@ -708,8 +720,8 @@ const I18N = {
     "exp.1.d": "Спроєктував і запустив повну платформу AI-автоматизації самостійно: 10 продакшн-агентів на LangGraph/n8n, база Supabase, кабінет клієнта й увесь сайт. Побудував флот агентів на Python/LangGraph-ядрі з резолвінгом ідентичності між каналами, доступом за allowlist і підтвердженням людиною в циклі.",
     "exp.2.t": "Занурення в AI-автоматизацію",
     "exp.2.d": "Рік глибокого вивчення напряму: LLM API і промпт-інжиніринг, LangGraph і дизайн агентів, оркестрація n8n, Supabase/PostgreSQL і деплой-стек — напрацював навички, на яких тепер побудовано AgentUp.",
-    "contact.title": "Побудуймо щось автономне",
-    "contact.sub": "Відкритий до ролей в AI-інженерії, автоматизації та розробці агентів — дистанційно або в Києві. Напишіть.",
+    "contact.title": "Зробимо ваш наступний проєкт",
+    "contact.sub": "Відкритий до фрилансу й повної зайнятості: AI-агенти, автоматизації, сайти й вебзастосунки — дистанційно або в Києві. Напишіть.",
     "footer": "© 2026 Андрій Соколов · Інженер AI-автоматизації · Побудовано з нуля, як і все тут."
   }
 };
