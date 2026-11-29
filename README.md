@@ -34,6 +34,7 @@ An AI automation platform for businesses that I designed, built and run **solo**
 
 - ✉️ anri.sokol.work@gmail.com
 - ✈️ Telegram: [@desdrod](https://t.me/desdrod)
+- 📞 +380 96 511 40 98 · 💬 WhatsApp [+380 93 511 40 98](https://wa.me/380935114098)
 - 🌐 [agentup.agency](https://agentup.agency)
 
-> Full interactive portfolio: open [`index.html`](./index.html)
+> Full interactive portfolio: https://andrii-sokolov-portfolio.netlify.app/
