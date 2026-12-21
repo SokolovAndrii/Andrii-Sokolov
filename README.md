@@ -21,5 +21,4 @@ Python · TypeScript · LangGraph · n8n · OpenRouter (Claude, Gemini) · FastA
 ## Contact
 
 - ✉️ anri.sokol.work@gmail.com
-- ✈️ Telegram: [@desdrod](https://t.me/desdrod)
-- 📞 +380 96 511 40 98 · 💬 WhatsApp [+380 93 511 40 98](https://wa.me/380935114098)
+- 💬 WhatsApp: [+380 93 511 40 98](https://wa.me/380935114098)
