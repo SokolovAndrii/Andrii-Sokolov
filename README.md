@@ -1,40 +1,25 @@
-# Andrii Sokolov — AI Automation Engineer & Web / App Developer
+# Andrii Sokolov — Developer & AI Automation Engineer
 
-I build **AI agents, automations, websites and web apps** end-to-end — database, backend, AI logic and a clean responsive frontend — and ship them to production.
+I build AI agents, automations, websites and apps for small businesses.
 
-📍 Kyiv, Ukraine · Remote · 🇺🇦 UA · RU · 🇬🇧 EN
+📍 Kyiv, Ukraine · Remote · UA · RU · EN
 
----
+**Portfolio:** https://andrii-sokolov-portfolio.netlify.app
+**CV:** [English](cv/Andrii-Sokolov-CV-EN.pdf) · [Українською](cv/Andrii-Sokolov-CV-UA.pdf)
 
-## ⭐ Flagship project — [AgentUp](https://agentup.agency)
+## Projects
 
-An AI automation platform for businesses that I designed, built and run **solo**:
+- **[AgentUp](https://agentup.agency)** (since May 2026): my AI automation project. 11 agents on LangGraph and n8n, the website, a client cabinet with Paddle payments and a Supabase database.
+- **[Sufler](https://github.com/SokolovAndrii/sufler-app)** (Dec 2026): a Windows app that listens to a video call and shows a short answer under the webcam. Electron, TypeScript, offline speech recognition.
+- **Sentinel** (Nov 2026): trading bots on a Linux server, Python and MetaTrader 5.
+- **[Nice Park](./nice-park)**: landing page for a Kyiv taxi fleet. Next.js, TypeScript, Tailwind CSS.
 
-- **10 production AI agents** — unified multi-channel client agent (Instagram, Telegram, WhatsApp, website chat), website FAQ assistant, content agent (posts + FLUX images for 4 platforms), lead-gen agent, manager/orchestrator, intent router, client-cabinet AI with file vision, tech-support agent with human handoff, admin copilot, Google-reviews sync
-- **Website** — hand-coded bilingual landing page with AI chat widget, live Google reviews and GA4
-- **Web app (client cabinet)** — auth (email + Google), live dashboards, Paddle billing, file uploads read by AI, support chat, onboarding tour, admin panel
-- **Backend & data** — Python (FastAPI + LangGraph) core, n8n webhook layer, Supabase/PostgreSQL schema designed from scratch, Chatwoot unified inbox
-- **Infrastructure** — Docker, Traefik (HTTPS), nginx on a Hetzner VPS
+## Stack
 
-## 🌐 Websites
+Python · TypeScript · LangGraph · n8n · OpenRouter (Claude, Gemini) · FastAPI · Supabase / PostgreSQL · React · Next.js · Electron · Docker · nginx · Hetzner
 
-- **Nice Park** ([`/nice-park`](./nice-park)) — landing page for a Kyiv taxi fleet: animated hero, interactive earnings calculator, FAQ, mobile sticky CTA. Next.js 15 · TypeScript · Tailwind CSS · Framer Motion · Netlify
-
-## 🛠 Stack
-
-| Area | Tools |
-|---|---|
-| AI & agents | LangGraph, OpenRouter (Claude, Gemini, DeepSeek), tool-calling, RAG, FLUX, Tavily |
-| Automation | n8n, webhooks, cron, Telegram / Instagram / WhatsApp APIs |
-| Frontend | Next.js, React, TypeScript, Tailwind CSS, HTML/CSS/JS, Framer Motion |
-| Backend & DB | Python, FastAPI, Supabase, PostgreSQL |
-| DevOps | Docker, Traefik, nginx, Netlify, Hetzner |
-
-## 📬 Contact
+## Contact
 
 - ✉️ anri.sokol.work@gmail.com
 - ✈️ Telegram: [@desdrod](https://t.me/desdrod)
 - 📞 +380 96 511 40 98 · 💬 WhatsApp [+380 93 511 40 98](https://wa.me/380935114098)
-- 🌐 [agentup.agency](https://agentup.agency)
-
-> Full interactive portfolio: https://andrii-sokolov-portfolio.netlify.app/
