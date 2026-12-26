@@ -1,956 +1,177 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Andrii Sokolov — Developer &amp; AI Automation Engineer</title>
-<meta name="description" content="Andrii Sokolov, developer and AI automation engineer from Ukraine. AI agents on LangGraph and n8n, Supabase, websites and desktop apps.">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<style>
-:root {
-  --paper: #fafcfc;
-  --paper-2: #eef3f8;
-  --surface: #ffffff;
-  --ink: #0d2531;
-  --ink-soft: #4a6178;
-  --ink-faint: #7d92a8;
-  --accent: #2563eb;
-  --accent-strong: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.10);
-  --accent-contrast: #f3f7ff;
-  --signal: #e8963c;
-  --line: #d6dfe9;
-  --line-soft: #e5eaf2;
-  --shadow: 0 18px 44px -20px rgba(13, 37, 49, 0.22);
-  --shadow-sm: 0 8px 22px -12px rgba(13, 37, 49, 0.18);
-
-  --font-display: "Sora", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-
-  --radius-lg: 18px;
-  --radius-md: 13px;
-  --radius-sm: 8px;
-  --max-w: 1120px;
-}
-
-:root[data-theme="dark"] {
-  --paper: #0a1420;
-  --paper-2: #0d1a28;
-  --surface: #102030;
-  --ink: #eaf1f8;
-  --ink-soft: #a7bcd2;
-  --ink-faint: #7690a8;
-  --accent: #5aa7ff;
-  --accent-strong: #8cc4ff;
-  --accent-soft: rgba(90, 167, 255, 0.12);
-  --accent-contrast: #06182e;
-  --signal: #f0a851;
-  --line: #22374e;
-  --line-soft: #18293c;
-  --shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.6);
-  --shadow-sm: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-section, .case { scroll-margin-top: 70px; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  transition: background .3s, color .3s;
-}
-a { color: var(--accent-strong); text-decoration: none; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; color: var(--ink); margin: 0; }
-.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-
-/* ---------- TOP BAR ---------- */
-.topbar {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line-soft);
-}
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand img { height: 34px; width: 34px; border-radius: 9px; }
-.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: .01em; }
-.brand-name span { color: var(--accent); }
-.controls { display: flex; align-items: center; gap: 8px; }
-.ctrl-btn {
-  font-family: var(--font-mono); font-size: .8rem; font-weight: 600;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
-  padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: all .18s;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
-.lang-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
-.lang-seg button {
-  font-family: var(--font-mono); font-size: .78rem; font-weight: 700;
-  border: none; background: transparent; color: var(--ink-faint);
-  padding: 7px 13px; cursor: pointer; transition: all .18s;
-}
-.lang-seg button.on { background: var(--accent); color: #fff; }
-
-/* ---------- HERO ---------- */
-.hero { padding: 74px 0 56px; position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 15% -20%, var(--accent-soft), transparent 45%),
-    radial-gradient(circle at 90% 10%, var(--accent-soft), transparent 40%);
-  pointer-events: none;
-}
-.hero-inner { position: relative; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: .8rem; font-weight: 600;
-  color: var(--accent-strong); background: var(--accent-soft);
-  padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
-}
-.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-h1.title { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px; }
-h1.title .grad { background: linear-gradient(100deg, var(--accent), var(--accent-strong)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.subtitle { font-size: clamp(1.05rem, 2.4vw, 1.32rem); color: var(--ink-soft); font-weight: 500; max-width: 720px; margin-bottom: 12px; }
-.lede { font-size: 1.02rem; color: var(--ink-soft); max-width: 680px; margin-bottom: 30px; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-family: var(--font-display); font-weight: 600; font-size: .96rem;
-  padding: 13px 22px; border-radius: 999px; cursor: pointer; transition: all .2s; border: 1px solid transparent;
-}
-.btn-primary { background: var(--accent); color: #fff; box-shadow: var(--shadow-sm); }
-.btn-primary:hover { background: var(--accent-strong); text-decoration: none; transform: translateY(-2px); }
-.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-/* stat row */
-.stat-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.stat {
-  background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
-  padding: 16px 20px; min-width: 130px; box-shadow: var(--shadow-sm);
-}
-.stat .num { font-family: var(--font-display); font-weight: 800; font-size: 1.85rem; color: var(--accent); line-height: 1; }
-.stat .lbl { font-size: .82rem; color: var(--ink-faint); margin-top: 6px; }
-
-/* ---------- SECTIONS ---------- */
-section { padding: 54px 0; }
-.section-alt { background: var(--paper-2); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-.sec-head { margin-bottom: 34px; max-width: 760px; }
-.sec-kicker { font-family: var(--font-mono); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 10px; }
-.sec-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: -.01em; margin-bottom: 12px; }
-.sec-sub { color: var(--ink-soft); font-size: 1.02rem; }
-
-/* about grid */
-.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
-.about-text p { color: var(--ink-soft); margin: 0 0 16px; }
-.about-text strong { color: var(--ink); }
-.info-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
-.info-card h4 { font-size: 1rem; margin-bottom: 16px; }
-.info-list { list-style: none; padding: 0; margin: 0; }
-.info-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line-soft); font-size: .92rem; }
-.info-list li:last-child { border-bottom: none; }
-.info-list .k { color: var(--ink-faint); }
-.info-list .v { color: var(--ink); font-weight: 600; text-align: right; }
-
-/* skills */
-.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-.skill-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); transition: transform .2s, border-color .2s; }
-.skill-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.skill-card .ic { width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 1.2rem; margin-bottom: 14px; }
-.skill-card h4 { font-size: 1.02rem; margin-bottom: 8px; }
-.skill-card p { color: var(--ink-soft); font-size: .9rem; margin: 0; }
-.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.tag { font-family: var(--font-mono); font-size: .74rem; font-weight: 600; color: var(--accent-strong); background: var(--accent-soft); padding: 4px 10px; border-radius: 6px; }
-
-/* flagship */
-.flagship { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 34px; box-shadow: var(--shadow); }
-.flagship-top { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; flex-wrap: wrap; }
-.flagship-top .badge { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #fff; background: var(--accent); padding: 4px 11px; border-radius: 999px; }
-.flagship h3 { font-size: 1.5rem; }
-.flagship .site-link, .case-top .site-link { font-family: var(--font-mono); font-size: .88rem; color: var(--ink-faint); text-decoration: none; }
-.flagship .site-link:hover, .case-top .site-link:hover { color: var(--accent); text-decoration: underline; }
-.flagship > p { color: var(--ink-soft); margin: 14px 0 22px; max-width: 820px; }
-.built-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-.built-item { border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 18px; background: var(--paper); }
-.built-item h4 { font-size: .98rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-.built-item h4 .n { color: var(--accent); font-family: var(--font-mono); }
-.built-item p { color: var(--ink-soft); font-size: .88rem; margin: 0; }
-
-/* agents */
-.agent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.agent-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); position: relative; transition: transform .2s, border-color .2s; display: flex; flex-direction: column; }
-.agent-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.agent-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
-.agent-num { font-family: var(--font-mono); font-weight: 800; font-size: 1.05rem; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-strong)); min-width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; }
-.agent-head h4 { font-size: 1.05rem; }
-.agent-head .role { font-family: var(--font-mono); font-size: .74rem; color: var(--accent); margin-top: 3px; }
-.agent-card p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 14px; flex: 1; }
-.agent-meta { display: flex; flex-wrap: wrap; gap: 7px; }
-.agent-meta .chip { font-family: var(--font-mono); font-size: .7rem; font-weight: 600; color: var(--ink-soft); background: var(--paper-2); border: 1px solid var(--line-soft); padding: 3px 9px; border-radius: 6px; }
-.agent-meta .chip.live { color: #0a7d4d; background: rgba(16, 185, 129, .1); border-color: rgba(16, 185, 129, .25); }
-:root[data-theme="dark"] .agent-meta .chip.live { color: #4ade80; }
-
-/* arch */
-.arch-flow { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 26px; overflow-x: auto; }
-.flow-line { display: flex; align-items: center; gap: 12px; min-width: max-content; font-family: var(--font-mono); font-size: .9rem; }
-.flow-node { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-strong); padding: 12px 18px; border-radius: var(--radius-sm); font-weight: 600; white-space: nowrap; }
-.flow-arrow { color: var(--ink-faint); font-size: 1.2rem; }
-.arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-.arch-card { border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 20px; background: var(--surface); }
-.arch-card h4 { font-size: 1rem; margin-bottom: 8px; color: var(--accent-strong); }
-.arch-card p { color: var(--ink-soft); font-size: .9rem; margin: 0; }
-
-/* timeline */
-.timeline { border-left: 2px solid var(--line); margin-left: 8px; padding-left: 28px; }
-.tl-item { position: relative; padding-bottom: 30px; }
-.tl-item:last-child { padding-bottom: 0; }
-.tl-item::before { content: ""; position: absolute; left: -37px; top: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--accent); }
-.tl-date { font-family: var(--font-mono); font-size: .8rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
-.tl-item h4 { font-size: 1.08rem; margin-bottom: 6px; }
-.tl-item p { color: var(--ink-soft); font-size: .93rem; margin: 0; }
-
-/* hero project pills */
-.proj-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: -14px 0 30px; }
-.proj-pill { font-family: var(--font-mono); font-size: .8rem; font-weight: 600; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; transition: all .18s; }
-.proj-pill b { color: var(--accent-strong); }
-.proj-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-/* case studies */
-.case { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 34px; box-shadow: var(--shadow); margin-bottom: 28px; }
-.case:last-child { margin-bottom: 0; }
-.case-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
-.case-top .badge { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #fff; background: var(--accent); padding: 4px 11px; border-radius: 999px; }
-.case-top .badge.alt { background: var(--signal); }
-.case h3 { font-size: clamp(1.35rem, 2.8vw, 1.7rem); margin-top: 8px; }
-.case-hook { font-size: 1.06rem; color: var(--ink); margin: 14px 0 24px; max-width: 880px; }
-.case-hook em { font-style: normal; color: var(--accent-strong); font-weight: 600; }
-.metric-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
-.metric { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
-.metric .v { font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; color: var(--accent); line-height: 1.1; }
-.metric .l { font-size: .8rem; color: var(--ink-faint); margin-top: 4px; }
-.case .arch-flow { margin-bottom: 22px; padding: 20px; box-shadow: none; }
-.case .flow-node { font-size: .82rem; padding: 10px 14px; }
-.flow-line { flex-wrap: wrap; min-width: 0; row-gap: 10px; }
-.verdict-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
-.verdict { border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 16px 18px; background: var(--paper); }
-.verdict .h { font-family: var(--font-mono); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin-bottom: 6px; }
-.verdict .big { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; }
-.verdict .s { font-size: .85rem; color: var(--ink-soft); margin-top: 6px; }
-.verdict.dead .big { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: #e0533d; text-decoration-thickness: 3px; }
-.verdict.bad .big { color: #e0533d; }
-.verdict.good { border-color: var(--accent); background: var(--accent-soft); }
-.verdict.good .big { color: var(--accent-strong); }
-.case .built-grid { grid-template-columns: repeat(3, 1fr); margin-bottom: 18px; }
-@media (max-width: 900px) { .case .built-grid { grid-template-columns: 1fr 1fr; } }
-.case .built-grid.two { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 600px) { .case .built-grid, .case .built-grid.two { grid-template-columns: 1fr; } .case { padding: 22px; } }
-.case-note { margin-top: 22px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px dashed var(--line); background: var(--paper-2); font-size: .9rem; color: var(--ink-soft); }
-.case-note strong { color: var(--ink); }
-
-/* contact */
-.contact-card { background: linear-gradient(135deg, var(--accent), var(--accent-strong)); border-radius: var(--radius-lg); padding: 44px 34px; text-align: center; color: #fff; box-shadow: var(--shadow); }
-.contact-card h2 { color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 12px; }
-.contact-card p { color: rgba(255,255,255,.9); max-width: 560px; margin: 0 auto 26px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.contact-links a {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
-  color: #fff; font-family: var(--font-display); font-weight: 600; font-size: .95rem;
-  padding: 12px 20px; border-radius: 999px; transition: all .18s;
-}
-.contact-links a:hover { background: #fff; color: var(--accent-strong); text-decoration: none; }
-
-footer { padding: 30px 0; text-align: center; color: var(--ink-faint); font-size: .85rem; border-top: 1px solid var(--line-soft); }
-
-@media (max-width: 760px) {
-  .about-grid { grid-template-columns: 1fr; }
-  .hero { padding: 48px 0 40px; }
-  .brand-name { display: none; }
-}
-</style>
+<meta charset="utf-8">
+<title>Andrii Sokolov portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Andrii Sokolov, AI product developer from Kyiv. Skills and projects built with AI: Sufler, AgentUp and algorithms.">
+<meta property="og:title" content="Andrii Sokolov, AI product developer">
+<meta property="og:description" content="Skills and projects built with AI: Sufler, AgentUp and algorithms.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://andrii-sokolov-portfolio.netlify.app/img/og.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Английский лежит в тексте страницы, украинский рядом в data-uk. Переключает app.js. -->
+<a class="skip" href="#skills" data-uk="До навичок">Skip to skills</a>
 
-<!-- ========== TOP BAR ========== -->
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand">
-      <img src="data:image/png;base64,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" alt="Logo">
-      <span class="brand-name" data-i18n="brand">Andrii <span>Sokolov</span></span>
-    </div>
-    <div class="controls">
-      <div class="lang-seg" role="group" aria-label="Language">
-        <button id="langEN" class="on" onclick="setLang('en')">EN</button>
-        <button id="langUK" onclick="setLang('uk')">UA</button>
-      </div>
-      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme">
-        <span id="themeIcon">🌙</span>
-      </button>
-    </div>
+<header>
+  <a class="me" href="#top" data-uk="Андрій Соколов">Andrii Sokolov</a>
+  <nav aria-label="Sections" data-uk-label="Розділи">
+    <a href="#skills" data-uk="Навички">Skills</a>
+    <a href="#sufler">Sufler</a>
+    <a href="#agentup">AgentUp</a>
+    <a href="#algorithms" data-uk="Алгоритми">Algorithms</a>
+    <a href="#contact" data-uk="Контакти">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language" data-uk-label="Мова">
+    <button type="button" id="en" aria-pressed="true">EN</button>
+    <button type="button" id="uk" aria-pressed="false">UA</button>
   </div>
 </header>
 
-<!-- ========== HERO ========== -->
-<section class="hero">
-  <div class="wrap hero-inner">
-    <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.available">Open to work · Remote / Kyiv, Ukraine</span></span>
-    <h1 class="title" data-i18n="hero.title">Developer &amp; <span class="grad">AI Automation Engineer</span></h1>
-    <p class="subtitle" data-i18n="hero.subtitle">I build AI agents and automations for small businesses, and the apps and sites around them.</p>
-    <p class="lede" data-i18n="hero.lede">Most of my work is AgentUp, my own AI automation project: 11 agents, the website, the client cabinet and the database. On the side I made Sufler, a desktop prompter for video calls, and Sentinel, trading bots that already trade a real account.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#flagship" data-i18n="hero.cta1">See projects</a>
-      <a class="btn btn-ghost" id="cvBtn" href="cv/Andrii-Sokolov-CV-EN.pdf" target="_blank" data-i18n="hero.cv">CV (PDF)</a>
-      <a class="btn btn-ghost" href="mailto:anri.sokol.work@gmail.com" data-i18n="hero.cta2">Contact me</a>
+<main id="top">
+
+<section class="hero wrap">
+  <div>
+    <h1 data-uk="Андрій Соколов">Andrii Sokolov</h1>
+    <p class="role" data-uk="Розробник AI-продуктів і автоматизації">AI product developer and automation engineer</p>
+    <p class="lead" data-uk="Відмінно знаюся на AI та нових технологіях, швидко адаптуюся до нових завдань, інструментів і сфер. За допомогою AI створив програму для комп’ютера, сайт і агентів для агенції та алгоритми, що працюють на біржі в реальному часі.">I have an excellent command of AI and new technology, and I adapt quickly to new tasks, tools and fields. With the help of AI I have built a desktop app, a website and agents for an agency, and algorithms that run on the exchange in real time.</p>
+    <div class="go">
+      <a class="btn" data-cv href="cv/Andrii-Sokolov-CV-EN.pdf" data-uk="Резюме, PDF">CV, PDF</a>
+      <a href="#contact" data-uk="Контакти">Contact</a>
     </div>
-    <div class="proj-pills">
-      <a class="proj-pill" href="#flagship"><b>AgentUp</b> · <span data-i18n="pill.1">AI agents for business</span></a>
-      <a class="proj-pill" href="#sufler"><b>Sufler</b> · <span data-i18n="pill.2">desktop app, voice</span></a>
-      <a class="proj-pill" href="#sentinel"><b>Sentinel</b> · <span data-i18n="pill.3">algo trading</span></a>
+  </div>
+  <img src="img/andrii.webp" width="440" height="440" alt="Andrii Sokolov" data-uk-alt="Андрій Соколов">
+</section>
+
+<!-- ===== НАВЫКИ ===== -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2 data-uk="Навички">Skills</h2>
+    <div class="core">
+      <div><h3 data-uk="Штучний інтелект">Artificial intelligence</h3>
+        <p data-uk="Відмінне розуміння AI-моделей та агентів: вибір моделі під завдання, промпти, виклик інструментів, контроль якості відповідей і вартості. Створено 11 AI-агентів.">Excellent understanding of AI models and agents: choosing a model for the task, prompts, tool calling, control of answer quality and cost. 11 AI agents built.</p></div>
+      <div><h3 data-uk="Нові технології">New technology</h3>
+        <p data-uk="Швидко освоюю нові інструменти й застосовую їх у готових продуктах. Приклади: розпізнавання мови без хмари, 3D на сайті, застосунки всередині Telegram.">I learn new tools quickly and use them in finished products. Examples: speech recognition without the cloud, 3D on a website, apps inside Telegram.</p></div>
+      <div><h3 data-uk="Адаптація">Adaptability</h3>
+        <p data-uk="Легко переходжу до нових сфер. За 2026 рік: автоматизація для бізнесу, алгоритми для біржі, програма для Windows і Mac.">I move into new fields easily. In 2026 alone: business automation, algorithms for the exchange, and an app for Windows and Mac.</p></div>
     </div>
+    <dl class="table">
+      <div><dt data-uk="AI-моделі">AI models</dt><dd data-uk="Claude API, Gemini API, OpenRouter, виклик інструментів, кешування запитів, розпізнавання мови офлайн">Claude API, Gemini API, OpenRouter, tool calling, prompt caching, offline speech recognition</dd></div>
+      <div><dt data-uk="AI-агенти й автоматизація">AI agents and automation</dt><dd data-uk="LangGraph, n8n, вебхуки, API Telegram, Instagram і WhatsApp">LangGraph, n8n, webhooks, Telegram, Instagram and WhatsApp APIs</dd></div>
+      <div><dt data-uk="Розробка з AI">Development with AI</dt><dd data-uk="Claude Code, постановка завдань, Git, автоматичні перевірки">Claude Code, task specification, Git, automated checks</dd></div>
+      <div><dt data-uk="Програми й сайти">Apps and websites</dt><dd>TypeScript, JavaScript, Electron, React, three.js, HTML, CSS</dd></div>
+      <div><dt data-uk="Бекенд і дані">Backend and data</dt><dd>Python, FastAPI, PostgreSQL, Supabase, pandas</dd></div>
+      <div><dt data-uk="Алгоритми">Algorithms</dt><dd data-uk="Аналіз даних, робота в реальному часі, MetaTrader 5, Binance API">Data analysis, real-time operation, MetaTrader 5, Binance API</dd></div>
+      <div><dt data-uk="Сервери й оплата">Servers and payments</dt><dd>Linux, Docker, Traefik, nginx, GitHub Actions, Paddle</dd></div>
+      <div><dt data-uk="Мови">Languages</dt><dd data-uk="Українська (рідна), російська (вільно), англійська (Intermediate)">Ukrainian (native), Russian (fluent), English (intermediate)</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ========== ABOUT ========== -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="about.kicker">About</div>
-      <h2 class="sec-title" data-i18n="about.title">A bit about me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p data-i18n="about.p1">I'm <strong>Andrii Sokolov</strong> from Ukraine. I got into AI automation in 2025, and in late spring 2026 I started AgentUp, where I make AI agents that answer clients, find leads and post content for small businesses.</p>
-        <p data-i18n="about.p2">I do the whole thing myself: the agent logic in Python and LangGraph, workflows in n8n, the database in Supabase, the website and deployment on my own server. I like it when something actually works in real chats, so I test on live channels, not just locally.</p>
-      </div>
-      <div class="info-card">
-        <h4 data-i18n="about.card.title">At a glance</h4>
-        <ul class="info-list">
-          <li><span class="k" data-i18n="about.card.role">Role</span><span class="v" data-i18n="about.card.role.v">Developer &amp; AI automation</span></li>
-          <li><span class="k" data-i18n="about.card.exp">Experience</span><span class="v" data-i18n="about.card.exp.v">Since 2025</span></li>
-          <li><span class="k" data-i18n="about.card.loc">Location</span><span class="v" data-i18n="about.card.loc.v">Kyiv, Ukraine · Remote</span></li>
-          <li><span class="k" data-i18n="about.card.focus">Focus</span><span class="v" data-i18n="about.card.focus.v">AI agents, n8n</span></li>
-          <li><span class="k" data-i18n="about.card.langs">Languages</span><span class="v" data-i18n="about.card.langs.v">UA · RU · EN</span></li>
-        </ul>
-      </div>
-    </div>
+<section class="how wrap">
+  <h2 data-uk="Як створено ці проєкти">How these projects were made</h2>
+  <p data-uk="Усі три проєкти створено за допомогою AI. Я ставлю завдання, визначаю, як має працювати продукт, перевіряю результат і випускаю його. Код пишу разом із Claude Code.">All three projects were made with AI. I set the task, define how the product should work, check the result and release it. I write the code together with Claude Code.</p>
+</section>
+
+<!-- ===== SUFLER ===== -->
+<section class="project wrap" id="sufler">
+  <div class="side">
+    <h2>Sufler</h2>
+    <p data-uk="Програма для Windows і Mac">App for Windows and Mac</p>
+    <p data-uk="Грудень 2026 — зараз">December 2026 to now</p>
+    <p class="links"><a href="https://sokolovandrii.github.io/sufler-app/" data-uk="Сайт Sufler">Sufler website</a><a href="https://github.com/SokolovAndrii/sufler-app/releases/latest" data-uk="Завантажити">Download</a></p>
+    <p class="stack">Electron, TypeScript, React, sherpa-onnx, Claude API, Gemini API, Supabase</p>
+  </div>
+  <div class="body">
+    <p class="lead" data-uk="Суфлер для відеодзвінків. Програма слухає розмову, розпізнає запитання й показує коротку відповідь під вебкамерою на основі файлів користувача.">A prompter for video calls. The app listens to the conversation, recognises the question and shows a short answer under the webcam, based on the user’s files.</p>
+    <figure><img src="img/su-answer.webp" width="1300" height="945" alt="A video call with the answer shown under the webcam" data-uk-alt="Відеодзвінок, відповідь показано під вебкамерою"><figcaption data-uk="Відповідь з’являється під камерою, тому погляд лишається на співрозмовнику.">The answer appears under the camera, so the eyes stay on the other person.</figcaption></figure>
+    <ul>
+      <li data-uk="Мова розпізнається на самому комп’ютері, без хмари. Текст готовий через 0,7–1,0 с після фрази.">Speech is recognised on the computer itself, without the cloud. The text is ready 0.7–1.0 s after a phrase.</li>
+      <li data-uk="Перші слова відповіді на живому дзвінку з’являлися через 1,6–2,9 с.">On a live call, the first words of an answer appeared after 1.6–2.9 s.</li>
+      <li data-uk="AI розрізняє нове запитання, повтор, незакінчену думку та звичайну розмову. Під час дзвінка нічого натискати не потрібно.">AI tells apart a new question, a repeat, an unfinished thought and small talk. Nothing has to be pressed during the call.</li>
+      <li data-uk="Фільтр луни відрізняє голос користувача від голосу співрозмовника з колонок.">An echo filter separates the user’s voice from the other person’s voice on the speakers.</li>
+    </ul>
+    <figure><img loading="lazy" src="img/su-app.webp" width="1680" height="1005" alt="Sufler window with a chat and four attached files" data-uk-alt="Вікно Sufler: чат і чотири додані файли"><figcaption data-uk="Для кожної розмови є окремий чат із файлами: PDF, Word, Excel, презентації, фото.">Each conversation has its own chat with files: PDF, Word, Excel, slides, photos.</figcaption></figure>
+    <dl class="facts">
+      <div><dt data-uk="від першого коміту до публічної версії">from first commit to public release</dt><dd data-uk="2 дні">2 days</dd></div>
+      <div><dt data-uk="мов інтерфейсу">interface languages</dt><dd>10</dd></div>
+      <div><dt data-uk="автоматичних перевірок">automated checks</dt><dd>145</dd></div>
+    </dl>
+    <p class="note" data-uk="Рання версія 0.1.4. Поки що її перевірено на одному живому дзвінку.">Early version 0.1.4. It has been tested on one live call so far.</p>
   </div>
 </section>
 
-<!-- ========== SKILLS ========== -->
-<section class="section-alt" id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="skills.kicker">Skills</div>
-      <h2 class="sec-title" data-i18n="skills.title">What I work with</h2>
-    </div>
-    <div class="skill-grid">
-      <div class="skill-card">
-        <h4 data-i18n="skill.langgraph.t">AI agents</h4>
-        <p data-i18n="skill.langgraph.d">LangGraph agents with tools, memory and a confirmation step before anything risky. Claude and Gemini through OpenRouter, cheaper models for simple tasks.</p>
-        <div class="tag-row"><span class="tag">LangGraph</span><span class="tag">Python</span><span class="tag">OpenRouter</span></div>
-      </div>
-      <div class="skill-card">
-        <h4 data-i18n="skill.n8n.t">n8n and integrations</h4>
-        <p data-i18n="skill.n8n.d">Webhooks and scheduled workflows for Telegram, Instagram, Facebook, WhatsApp and Chatwoot.</p>
-        <div class="tag-row"><span class="tag">n8n</span><span class="tag">webhooks</span><span class="tag">Chatwoot</span></div>
-      </div>
-      <div class="skill-card">
-        <h4 data-i18n="skill.db.t">Database and backend</h4>
-        <p data-i18n="skill.db.d">Supabase/PostgreSQL schemas, small FastAPI services in Docker, limits on what each agent can read and write.</p>
-        <div class="tag-row"><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">FastAPI</span></div>
-      </div>
-      <div class="skill-card">
-        <h4 data-i18n="skill.frontend.t">Websites</h4>
-        <p data-i18n="skill.frontend.d">Plain HTML/CSS/JS sites and a client cabinet with login and payments. Deploy with Docker, Traefik and nginx on a Hetzner VPS.</p>
-        <div class="tag-row"><span class="tag">HTML/CSS/JS</span><span class="tag">Docker</span><span class="tag">nginx</span></div>
-      </div>
-      <div class="skill-card">
-        <h4 data-i18n="skill.audio.t">Desktop apps</h4>
-        <p data-i18n="skill.audio.d">Electron and TypeScript: audio capture, speech recognition on the device, an overlay window.</p>
-        <div class="tag-row"><span class="tag">Electron</span><span class="tag">TypeScript</span><span class="tag">React</span></div>
-      </div>
-      <div class="skill-card">
-        <h4 data-i18n="skill.quant.t">Data and backtesting</h4>
-        <p data-i18n="skill.quant.d">Python and pandas for backtests on data the strategy never saw, and a trading bot on MetaTrader 5.</p>
-        <div class="tag-row"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">MetaTrader 5</span></div>
-      </div>
-    </div>
+<!-- ===== AGENTUP ===== -->
+<section class="project wrap" id="agentup">
+  <div class="side">
+    <h2>AgentUp</h2>
+    <p data-uk="Агенція AI-автоматизації, засновник і розробник">AI automation agency, founder and developer</p>
+    <p data-uk="Травень 2026 — зараз">May 2026 to now</p>
+    <p class="links"><a href="https://agentup.agency">agentup.agency</a></p>
+    <p class="stack">Python, LangGraph, FastAPI, n8n, three.js, Blender, Supabase, Paddle, Docker, Traefik</p>
+  </div>
+  <div class="body">
+    <p class="lead" data-uk="Сайт, кабінет клієнта з оплатою, база даних, сервер і AI-агенти для власної агенції.">A website, a client account with payments, a database, a server and AI agents for my own agency.</p>
+    <figure><img loading="lazy" src="img/au-hero.webp" width="2000" height="1250" alt="AgentUp home page with a 3D robot" data-uk-alt="Головна сторінка AgentUp із 3D-роботом"><figcaption data-uk="3D-сайт англійською, іспанською та українською. На слабких пристроях сцена спрощується автоматично.">A 3D website in English, Spanish and Ukrainian. On weaker devices the scene simplifies itself.</figcaption></figure>
+    <h3 data-uk="11 AI-агентів">11 AI agents</h3>
+    <ul>
+      <li data-uk="Спілкування з клієнтами в Instagram, Messenger, Telegram, WhatsApp і на сайті.">Client conversations in Instagram, Messenger, Telegram, WhatsApp and on the website.</li>
+      <li data-uk="Контент: вибір теми, текст, зображення, публікація.">Content: choosing a topic, text, picture, publishing.</li>
+      <li data-uk="Пошук потенційних клієнтів у Telegram-групах з оцінкою від 1 до 10.">Search for potential clients in Telegram groups, scored from 1 to 10.</li>
+      <li data-uk="Звіти, технічна підтримка, збір відгуків, довідка про клієнта.">Reports, technical support, review collection, client lookup.</li>
+    </ul>
+    <dl class="facts">
+      <div><dt data-uk="повідомлень перевірено на потенційних клієнтів">messages checked for potential clients</dt><dd data-uk="14 137">14,137</dd></div>
+      <div><dt data-uk="постів від контент-агента">posts by the content agent</dt><dd>167</dd></div>
+      <div><dt data-uk="таблиць у базі даних">database tables</dt><dd>35</dd></div>
+    </dl>
+    <p class="note" data-uk="Агенти працювали на саму агенцію. У грудні 2026 року AgentUp перейшов на простішу схему, і їх вимкнено. Код можу показати.">The agents worked for the agency itself. In December 2026 AgentUp moved to a simpler setup and they were switched off. I can show the code.</p>
+    <h3 data-uk="Кабінет клієнта">Client account</h3>
+    <p data-uk="Вхід через Google або пошту, етапи запуску, рахунки й оплата карткою через Paddle. База даних відкриває кожному клієнтові лише його дані.">Sign-in with Google or email, launch stages, invoices and card payments through Paddle. The database gives each client access only to their own data.</p>
+    <figure><img loading="lazy" src="img/au-cabinet.webp" width="1300" height="1040" alt="Billing page of the client account" data-uk-alt="Сторінка оплати в кабінеті клієнта"><figcaption data-uk="Дані клієнта на зображенні вигадані.">The client data in this picture is made up.</figcaption></figure>
   </div>
 </section>
 
-<!-- ========== FLAGSHIP ========== -->
-<section id="flagship">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="flag.kicker">Main project</div>
-      <h2 class="sec-title">AgentUp</h2>
-      <p class="sec-sub" data-i18n="flag.sub">My AI automation project for small businesses in Ukraine. I built all of it myself.</p>
-    </div>
-    <div class="flagship">
-      <div class="flagship-top">
-        <span class="badge" data-i18n="flag.badge">Site live</span>
-        <h3>AgentUp</h3>
-        <a class="site-link" href="https://agentup.agency" target="_blank" rel="noopener">agentup.agency ↗</a>
-      </div>
-      <div class="built-grid">
-        <div class="built-item">
-          <h4><span class="n">01</span> <span data-i18n="flag.b1.t">Website</span></h4>
-          <p data-i18n="flag.b1.d">Landing page in Ukrainian and English, written by hand, with a FAQ chat and Google reviews.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">02</span> <span data-i18n="flag.b2.t">Client cabinet</span></h4>
-          <p data-i18n="flag.b2.d">Login, service and price, payment history, Paddle payments and an admin view.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">03</span> <span data-i18n="flag.b3.t">Database</span></h4>
-          <p data-i18n="flag.b3.d">Supabase: leads, contacts, chat history from every channel, reviews, a log of agent actions.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">04</span> <span data-i18n="flag.b4.t">Automations</span></h4>
-          <p data-i18n="flag.b4.d">n8n workflows for incoming messages, scheduled jobs, posting and notifications.</p>
-        </div>
-      </div>
-      <div class="sec-kicker" style="margin-top:28px" data-i18n="flag.nums">Numbers from the database</div>
-      <div class="metric-strip">
-        <div class="metric"><div class="v">35</div><div class="l" data-i18n="flag.n1">tables</div></div>
-        <div class="metric"><div class="v">167</div><div class="l" data-i18n="flag.n2">posts by the content agent</div></div>
-        <div class="metric"><div class="v">14,137</div><div class="l" data-i18n="flag.n3">Telegram messages checked for leads</div></div>
-        <div class="metric"><div class="v">429</div><div class="l" data-i18n="flag.n4">agent runs logged</div></div>
-      </div>
-    </div>
+<!-- ===== АЛГОРИТМЫ. Коротко, без цифр, сигналов и параметров ===== -->
+<section class="project wrap" id="algorithms">
+  <div class="side">
+    <h2 data-uk="Алгоритми">Algorithms</h2>
+    <p data-uk="Серпень 2026 — зараз">August 2026 to now</p>
+  </div>
+  <div class="body">
+    <p class="lead" data-uk="Алгоритми працюють на біржі в реальному часі.">The algorithms run on the exchange in real time.</p>
+    <p class="stack wide">Python, pandas, MetaTrader 5, Binance API, FastAPI, Linux</p>
   </div>
 </section>
 
-<!-- ========== AGENTS ========== -->
-<section class="section-alt" id="agents">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="ag.kicker">Agents</div>
-      <h2 class="sec-title" data-i18n="ag.title">The 11 agents I made for AgentUp</h2>
-      <p class="sec-sub" data-i18n="ag.sub">Most of them are switched off now: I moved AgentUp to a simpler setup. The code is still there and I can show it.</p>
-    </div>
-    <div class="agent-grid">
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">01</div>
-          <div><h4 data-i18n="ag1.t">Client agent</h4><div class="role" data-i18n="ag1.r">all messengers</div></div>
-        </div>
-        <p data-i18n="ag1.d">Answers clients in Instagram, Messenger, Telegram, WhatsApp and the site chat, and knows it's the same person across them. Stops when a human replies.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span><span class="chip">Chatwoot</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">02</div>
-          <div><h4 data-i18n="ag2.t">Site FAQ bot</h4><div class="role" data-i18n="ag2.r">website</div></div>
-        </div>
-        <p data-i18n="ag2.d">Answers visitors' questions about the service on the website.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">03</div>
-          <div><h4 data-i18n="ag3.t">Content agent</h4><div class="role" data-i18n="ag3.r">social media</div></div>
-        </div>
-        <p data-i18n="ag3.d">Every day picks a new topic, writes a post, makes a picture with FLUX and publishes to Instagram, Facebook, LinkedIn and Threads.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span><span class="chip">FLUX</span><span class="chip" data-i18n="chip.posts">167 posts</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">04</div>
-          <div><h4 data-i18n="ag4.t">Lead search</h4><div class="role" data-i18n="ag4.r">Telegram</div></div>
-        </div>
-        <p data-i18n="ag4.d">Reads Telegram groups, scores messages from 1 to 10, checks the business online and asks me before writing to anyone.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span><span class="chip" data-i18n="chip.scanned">14,137 messages</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">05</div>
-          <div><h4 data-i18n="ag5.t">Manager</h4><div class="role" data-i18n="ag5.r">team chat</div></div>
-        </div>
-        <p data-i18n="ag5.d">Lives in our Telegram group: looks things up in the database, runs other agents, makes reports. Asks for confirmation before changing data.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">06</div>
-          <div><h4 data-i18n="ag6.t">Router</h4><div class="role" data-i18n="ag6.r">team chat</div></div>
-        </div>
-        <p data-i18n="ag6.d">Figures out what a message in the team chat is about and passes it to the right agent.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">07</div>
-          <div><h4 data-i18n="ag7.t">Cabinet assistant</h4><div class="role" data-i18n="ag7.r">client cabinet</div></div>
-        </div>
-        <p data-i18n="ag7.d">A chat inside the client's cabinet that reads their uploaded files: PDF, Word, Excel, images.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">08</div>
-          <div><h4 data-i18n="ag8.t">Support</h4><div class="role" data-i18n="ag8.r">client cabinet</div></div>
-        </div>
-        <p data-i18n="ag8.d">Answers technical questions and hands the chat to a person in Chatwoot when needed.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span><span class="chip">Chatwoot</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">09</div>
-          <div><h4 data-i18n="ag9.t">Admin helper</h4><div class="role" data-i18n="ag9.r">for me</div></div>
-        </div>
-        <p data-i18n="ag9.d">Reads everything about a client and writes me a short brief before onboarding. Can't change anything.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">10</div>
-          <div><h4 data-i18n="ag10.t">Reviews</h4><div class="role" data-i18n="ag10.r">Google reviews</div></div>
-        </div>
-        <p data-i18n="ag10.d">Pulls new Google reviews on a schedule, saves them and shows them on the website.</p>
-        <div class="agent-meta"><span class="chip">n8n</span></div>
-      </div>
-
-      <div class="agent-card">
-        <div class="agent-head">
-          <div class="agent-num">11</div>
-          <div><h4 data-i18n="ag11.t">Client lookup</h4><div class="role" data-i18n="ag11.r">for me</div></div>
-        </div>
-        <p data-i18n="ag11.d">I ask in Telegram about a lead or client and it finds their chats and payments. Read-only and separate from the client agent.</p>
-        <div class="agent-meta"><span class="chip">LangGraph</span></div>
-      </div>
-
-    </div>
+<section class="project wrap" id="education">
+  <div class="side"><h2 data-uk="Освіта">Education</h2></div>
+  <div class="body">
+    <ul class="plain">
+      <li data-uk="Національний університет фізичного виховання і спорту України, студент">National University of Ukraine on Physical Education and Sport, student</li>
+      <li data-uk="Школа з фізико-математичним профілем, закінчив у 2024 році">School with a physics and maths profile, graduated in 2024</li>
+      <li data-uk="AI-автоматизація, самостійне навчання з 2025 року">AI automation, self-taught since 2025</li>
+    </ul>
   </div>
 </section>
 
-<!-- ========== ARCHITECTURE ========== -->
-<section id="architecture">
+<section class="contact" id="contact">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="arch.kicker">How it works</div>
-      <h2 class="sec-title" data-i18n="arch.title">How the agents are put together</h2>
-    </div>
-    <div class="arch-flow">
-      <div class="flow-line">
-        <span class="flow-node" data-i18n="arch.f1">Messenger / site</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-node">n8n</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-node" data-i18n="arch.f3">LangGraph agent</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-node">Supabase</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-node" data-i18n="arch.f5">reply or a human in Chatwoot</span>
-      </div>
-    </div>
-    <div class="arch-grid">
-      <div class="arch-card">
-        <h4 data-i18n="arch.c1.t">One person, many channels</h4>
-        <p data-i18n="arch.c1.d">If someone writes in Instagram and later in Telegram, the agent sees one conversation.</p>
-      </div>
-      <div class="arch-card">
-        <h4 data-i18n="arch.c2.t">Limited database access</h4>
-        <p data-i18n="arch.c2.d">Each agent has a list of tables and fields it may use. Anything else it can't reach.</p>
-      </div>
-      <div class="arch-card">
-        <h4 data-i18n="arch.c3.t">Confirmation first</h4>
-        <p data-i18n="arch.c3.d">Before changing data or writing to a new person, the agent asks me in Telegram.</p>
-      </div>
+    <h2 data-uk="Контакти">Contact</h2>
+    <p data-uk="Розглядаю роботу віддалено або в Києві: повна чи часткова зайнятість, окремі проєкти.">Open to work remotely or in Kyiv: full-time, part-time or individual projects.</p>
+    <div class="ways">
+      <!--mail--><a href="mailto:anri.sokol.work@gmail.com"><small data-uk="Пошта">Email</small>anri.sokol.work@gmail.com</a><!--/mail-->
+      <a href="https://wa.me/380935114098"><small>WhatsApp</small>+380 93 511 40 98</a>
+      <a href="https://github.com/SokolovAndrii"><small>GitHub</small>SokolovAndrii</a>
+      <a data-cv href="cv/Andrii-Sokolov-CV-EN.pdf"><small data-uk="Резюме">CV</small><span data-uk="PDF українською">PDF in English</span></a>
     </div>
   </div>
 </section>
-
-<!-- ========== MORE PROJECTS ========== -->
-<!-- КЕЙСЫ SUFLER И SENTINEL (готовы 21.12.2026).
-     Каркас: <article class="case" id="..."> -> .case-top (.badge) -> h3 -> .case-hook -> по желанию
-     .metric-strip / .arch-flow / .verdict-row / .built-grid / .tag-row / .case-note (стили уже есть в <style>).
-     Каждый текст с data-i18n нужно продублировать в словаре I18N.uk внизу файла.
-     Тексты короткие и простые, как в остальном портфолио.
-     Sentinel: НЕ раскрывать сигналы и параметры стратегии - это преимущество. -->
-<section class="section-alt" id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="pr.kicker">Other projects</div>
-      <h2 class="sec-title" data-i18n="pr.title">Outside AgentUp</h2>
-    </div>
-
-    <!-- ===== SUFLER ===== -->
-    <article class="case" id="sufler">
-      <div class="case-top">
-        <span class="badge" data-i18n="su.badge">Version 0.1 · Windows</span>
-        <a class="site-link" href="https://github.com/SokolovAndrii/sufler-app" target="_blank" rel="noopener">github.com/SokolovAndrii/sufler-app ↗</a>
-      </div>
-      <h3 data-i18n="su.t">Sufler: an AI prompter for video calls</h3>
-      <p class="case-hook" data-i18n="su.hook">A Windows app that listens to a Zoom, Meet or Teams call and shows a short answer under the webcam. You don't touch the keyboard during the call, so the app decides on its own when to answer.</p>
-
-      <div class="metric-strip">
-        <div class="metric"><div class="v">0.7–1 s</div><div class="l" data-i18n="su.n3">from end of a phrase to text, recognition runs offline</div></div>
-        <div class="metric"><div class="v">5–9%</div><div class="l" data-i18n="su.n4">word errors in English, Russian and Ukrainian</div></div>
-        <div class="metric"><div class="v">1.6–2.9 s</div><div class="l" data-i18n="su.n6">to the first words of an answer on the first live call</div></div>
-      </div>
-
-      <div class="built-grid">
-        <div class="built-item">
-          <h4><span class="n">01</span> <span data-i18n="su.b1.t">Hears both sides</span></h4>
-          <p data-i18n="su.b1.d">Captures system audio and the mic. On laptop speakers the mic also hears the other person, so I wrote my own echo filter that compares the two channels.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">02</span> <span data-i18n="su.b3.t">Offline speech recognition</span></h4>
-          <p data-i18n="su.b3.d">NVIDIA Parakeet through sherpa-onnx. Audio doesn't leave the laptop and there's no per-minute fee.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">03</span> <span data-i18n="su.b4.t">Knows when to answer</span></h4>
-          <p data-i18n="su.b4.d">The model marks each phrase: a new question, the same one again, small talk or an unfinished thought. "Can you repeat that?" doesn't replace the answer.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">04</span> <span data-i18n="su.b5.t">Hidden from screen share</span></h4>
-          <p data-i18n="su.b5.d">The answer sits in a small capsule under the camera. Windows leaves it out of screen sharing.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">05</span> <span data-i18n="su.b6.t">Your own materials</span></h4>
-          <p data-i18n="su.b6.d">You can add PDF, Word, PowerPoint, Excel and photos of notes, and answers come from them.</p>
-        </div>
-      </div>
-
-      <div class="tag-row"><span class="tag">Electron</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">sherpa-onnx</span><span class="tag">Claude API</span><span class="tag">Gemini API</span></div>
-
-      <div class="case-note" data-i18n="su.note"><strong>Status.</strong> The installer is out and updates itself. I've only tried it on one short real call so far, and some answers came later than the 2 seconds I aim for. Zoom and Teams haven't been tested yet.</div>
-    </article>
-
-    <!-- ===== SENTINEL ===== -->
-    <!-- Только то, что работает сейчас (с 19.12.2026). Сигналы, рынки по отдельности и параметры НЕ раскрывать. -->
-    <article class="case" id="sentinel">
-      <div class="case-top">
-        <span class="badge" data-i18n="se.badge">Live on a real account</span>
-      </div>
-      <h3 data-i18n="se.t">Sentinel: an algorithmic trading system</h3>
-      <p class="case-hook" data-i18n="se.hook">Trading bots that run on a server by themselves. A strategy goes live only if it also works on years of data it wasn't tuned on. The main bot trades a real account through MetaTrader 5.</p>
-
-      <div class="metric-strip">
-        <div class="metric"><div class="v">3</div><div class="l" data-i18n="se.n1">strategies running live</div></div>
-        <div class="metric"><div class="v">0</div><div class="l" data-i18n="se.n2">differences between backtest and bot on ~1,300 replayed trades</div></div>
-        <div class="metric"><div class="v">24/7</div><div class="l" data-i18n="se.n4">on a Linux server, watched from Telegram</div></div>
-      </div>
-
-      <div class="built-grid two">
-        <div class="built-item">
-          <h4><span class="n">01</span> <span data-i18n="se.b1.t">Tested on unseen years</span></h4>
-          <p data-i18n="se.b1.d">Settings are picked on older years, results are checked on newer ones. Each rule is also compared with random signals.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">02</span> <span data-i18n="se.b2.t">Data checked twice</span></h4>
-          <p data-i18n="se.b2.d">Every source is compared with a second one. That's how I found a one-hour timezone shift and an index history that was partly a different index.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">03</span> <span data-i18n="se.b3.t">Same code in test and live</span></h4>
-          <p data-i18n="se.b3.d">The backtest and the bot use one rules module. After each change I replay history through the bot, and it has to match the backtest trade by trade.</p>
-        </div>
-        <div class="built-item">
-          <h4><span class="n">04</span> <span data-i18n="se.b4.t">Prop-firm rules in code</span></h4>
-          <p data-i18n="se.b4.d">Loss limits, position caps and news windows are checked before every order. MetaTrader 5 runs under Wine on a Linux server.</p>
-        </div>
-      </div>
-
-      <div class="tag-row"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">MetaTrader 5</span><span class="tag">Wine</span><span class="tag">FastAPI</span><span class="tag">Telegram Mini App</span></div>
-
-      <div class="case-note" data-i18n="se.note"><strong>Status.</strong> Three strategies run on the server, one of them on a real prop-firm account, and each also runs as a paper bot for comparison. I tried moving the rules to other markets: none of 66 variants held up, so they stay where they work. Signals and parameters aren't on this page on purpose.</div>
-    </article>
-
-    <!-- ===== NICE PARK ===== -->
-    <article class="case" id="nicepark">
-      <div class="case-top">
-        <span class="badge alt" data-i18n="np.badge">Website</span>
-        <a class="site-link" href="https://github.com/SokolovAndrii/Andrii-Sokolov/tree/main/nice-park" target="_blank" rel="noopener" data-i18n="np.link">code on GitHub ↗</a>
-      </div>
-      <h3 data-i18n="np.t">Nice Park: landing page for a taxi fleet</h3>
-      <p class="case-hook" data-i18n="np.hook">A page for a Kyiv taxi fleet that hires drivers: an earnings calculator, conditions, driver rules, FAQ and an application form. On phones the call button stays at the bottom of the screen.</p>
-      <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">Framer Motion</span><span class="tag">Netlify</span></div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ========== EXPERIENCE ========== -->
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker" data-i18n="exp.kicker">Experience</div>
-      <h2 class="sec-title" data-i18n="exp.title">Timeline</h2>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date"><span data-i18n="exp.since">May 2026</span> — <span data-i18n="exp.now">now</span></div>
-        <h4 data-i18n="exp.1.t">AgentUp, founder and developer</h4>
-        <p data-i18n="exp.1.d">AI agents, website, client cabinet and database, all done by me.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Dec 2026</div>
-        <h4 data-i18n="exp.3.t">Sufler</h4>
-        <p data-i18n="exp.3.d">Desktop app for Windows that suggests answers during video calls.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Nov 2026</div>
-        <h4 data-i18n="exp.4.t">Sentinel</h4>
-        <p data-i18n="exp.4.d">Trading bots on a Linux server. Three strategies are live, one trades a real account through MetaTrader 5.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2025</div>
-        <h4 data-i18n="exp.2.t">Learning AI automation</h4>
-        <p data-i18n="exp.2.d">LLM APIs, n8n, LangGraph, Supabase and deploying to a server, mostly by building small things for myself.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== CONTACT ========== -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-card">
-      <h2 data-i18n="contact.title">Contact</h2>
-      <p data-i18n="contact.sub">Open to AI automation and development work, remote or in Kyiv.</p>
-      <div class="contact-links">
-        <a href="mailto:anri.sokol.work@gmail.com">✉️ anri.sokol.work@gmail.com</a>
-        <a href="https://wa.me/380935114098" target="_blank" rel="noopener">💬 WhatsApp +380 93 511 40 98</a>
-        <a href="https://agentup.agency" target="_blank" rel="noopener">🌐 agentup.agency</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span data-i18n="footer">© 2026 Andrii Sokolov</span>
-  </div>
-</footer>
-
-<script>
-/* ============ i18n ============ */
-const I18N = {
-  uk: {
-    "brand": "Андрій <span>Соколов</span>",
-    "hero.available": "Відкритий до роботи · Віддалено / Київ",
-    "hero.title": "Розробник і <span class=\"grad\">AI-автоматизатор</span>",
-    "hero.subtitle": "Роблю AI-агентів і автоматизації для малого бізнесу, а також застосунки й сайти навколо них.",
-    "hero.lede": "Більша частина моєї роботи — AgentUp, мій проєкт з AI-автоматизації: 11 агентів, сайт, кабінет клієнта й база даних. Окремо зробив Sufler, десктопний суфлер для відеодзвінків, і Sentinel, торгових ботів, які вже торгують на реальному рахунку.",
-    "hero.cta1": "Дивитися проєкти",
-    "hero.cta2": "Написати мені",
-    "hero.cv": "Резюме (PDF)",
-    "pill.1": "AI-агенти для бізнесу",
-    "pill.2": "десктоп, голос",
-    "pill.3": "алготрейдинг",
-    "about.kicker": "Про мене",
-    "about.title": "Коротко про мене",
-    "about.p1": "Я <strong>Андрій Соколов</strong>, з України. В AI-автоматизацію прийшов у 2025-му, а наприкінці весни 2026-го заснував AgentUp: роблю AI-агентів, які відповідають клієнтам, шукають лідів і ведуть соцмережі для малого бізнесу.",
-    "about.p2": "Усе роблю сам: логіку агентів на Python і LangGraph, воркфлоу в n8n, базу в Supabase, сайт і деплой на власний сервер. Люблю, коли воно справді працює в живих чатах, тому тестую на реальних каналах, а не лише локально.",
-    "about.card.title": "Коротко",
-    "about.card.role": "Роль",
-    "about.card.role.v": "Розробник і AI-автоматизація",
-    "about.card.exp": "Досвід",
-    "about.card.exp.v": "З 2025 року",
-    "about.card.loc": "Локація",
-    "about.card.loc.v": "Київ, Україна · Віддалено",
-    "about.card.focus": "Фокус",
-    "about.card.focus.v": "AI-агенти, n8n",
-    "about.card.langs": "Мови",
-    "about.card.langs.v": "UA · RU · EN",
-    "skills.kicker": "Навички",
-    "skills.title": "З чим працюю",
-    "skill.langgraph.t": "AI-агенти",
-    "skill.langgraph.d": "Агенти на LangGraph з інструментами, пам'яттю й підтвердженням перед ризикованими діями. Claude і Gemini через OpenRouter, дешевші моделі для простих задач.",
-    "skill.n8n.t": "n8n та інтеграції",
-    "skill.n8n.d": "Вебхуки й воркфлоу за розкладом для Telegram, Instagram, Facebook, WhatsApp і Chatwoot.",
-    "skill.db.t": "База даних і бекенд",
-    "skill.db.d": "Схеми в Supabase/PostgreSQL, невеликі сервіси на FastAPI в Docker, обмеження на те, що кожен агент може читати й змінювати.",
-    "skill.frontend.t": "Сайти",
-    "skill.frontend.d": "Сайти на чистому HTML/CSS/JS і кабінет клієнта з входом та оплатою. Деплой через Docker, Traefik і nginx на Hetzner VPS.",
-    "skill.audio.t": "Десктопні застосунки",
-    "skill.audio.d": "Electron і TypeScript: захоплення звуку, розпізнавання мови на самому пристрої, вікно-оверлей.",
-    "skill.quant.t": "Дані й бектести",
-    "skill.quant.d": "Python і pandas для бектестів на даних, яких стратегія не бачила, і торговий бот на MetaTrader 5.",
-    "flag.kicker": "Головний проєкт",
-    "flag.sub": "Мій проєкт з AI-автоматизації для малого бізнесу в Україні. Усе зробив сам.",
-    "flag.badge": "Сайт працює",
-    "flag.b1.t": "Сайт",
-    "flag.b1.d": "Лендінг українською й англійською, написаний вручну, з FAQ-чатом і відгуками з Google.",
-    "flag.b2.t": "Кабінет клієнта",
-    "flag.b2.d": "Вхід, послуга й ціна, історія платежів, оплата через Paddle і сторінка адміна.",
-    "flag.b3.t": "База даних",
-    "flag.b3.d": "Supabase: ліди, контакти, історія переписки з усіх каналів, відгуки, журнал дій агентів.",
-    "flag.b4.t": "Автоматизації",
-    "flag.b4.d": "Воркфлоу в n8n для вхідних повідомлень, задач за розкладом, публікацій і сповіщень.",
-    "flag.nums": "Цифри з бази даних",
-    "flag.n1": "таблиць",
-    "flag.n2": "постів від контент-агента",
-    "flag.n3": "повідомлень у Telegram, перевірених на лідів",
-    "flag.n4": "запусків агентів у журналі",
-    "ag.kicker": "Агенти",
-    "ag.title": "11 агентів, які я зробив для AgentUp",
-    "ag.sub": "Більшість зараз вимкнені: я перевів AgentUp на простішу схему. Код залишився, можу показати.",
-    "ag1.t": "Клієнтський агент",
-    "ag1.r": "усі месенджери",
-    "ag1.d": "Відповідає клієнтам в Instagram, Messenger, Telegram, WhatsApp і чаті на сайті й розуміє, що це та сама людина. Замовкає, коли відповідає людина.",
-    "ag2.t": "FAQ-бот на сайті",
-    "ag2.r": "сайт",
-    "ag2.d": "Відповідає на питання відвідувачів про послугу на сайті.",
-    "ag3.t": "Контент-агент",
-    "ag3.r": "соцмережі",
-    "ag3.d": "Щодня обирає нову тему, пише пост, робить картинку через FLUX і публікує в Instagram, Facebook, LinkedIn і Threads.",
-    "ag4.t": "Пошук лідів",
-    "ag4.r": "Telegram",
-    "ag4.d": "Читає Telegram-групи, оцінює повідомлення від 1 до 10, перевіряє бізнес в інтернеті й питає мене, перш ніж комусь писати.",
-    "ag5.t": "Менеджер",
-    "ag5.r": "робочий чат",
-    "ag5.d": "Живе в нашій Telegram-групі: шукає в базі, запускає інших агентів, робить звіти. Перед зміною даних просить підтвердження.",
-    "ag6.t": "Роутер",
-    "ag6.r": "робочий чат",
-    "ag6.d": "Розуміє, про що повідомлення в робочому чаті, і передає його потрібному агенту.",
-    "ag7.t": "Асистент у кабінеті",
-    "ag7.r": "кабінет клієнта",
-    "ag7.d": "Чат у кабінеті клієнта, який читає завантажені файли: PDF, Word, Excel, картинки.",
-    "ag8.t": "Підтримка",
-    "ag8.r": "кабінет клієнта",
-    "ag8.d": "Відповідає на технічні питання й передає чат людині в Chatwoot, коли треба.",
-    "ag9.t": "Помічник адміна",
-    "ag9.r": "для мене",
-    "ag9.d": "Читає все про клієнта й пише мені короткий бриф перед онбордингом. Нічого не може змінити.",
-    "ag10.t": "Відгуки",
-    "ag10.r": "відгуки Google",
-    "ag10.d": "За розкладом забирає нові відгуки з Google, зберігає їх і показує на сайті.",
-    "ag11.t": "Інфа про клієнта",
-    "ag11.r": "для мене",
-    "ag11.d": "Я питаю в Telegram про ліда чи клієнта, і він знаходить його переписку й платежі. Лише читає й відокремлений від клієнтського агента.",
-    "chip.posts": "167 постів",
-    "chip.scanned": "14 137 повідомлень",
-    "arch.kicker": "Як це працює",
-    "arch.title": "Як влаштовані агенти",
-    "arch.f1": "Месенджер / сайт",
-    "arch.f3": "агент на LangGraph",
-    "arch.f5": "відповідь або людина в Chatwoot",
-    "arch.c1.t": "Одна людина, багато каналів",
-    "arch.c1.d": "Якщо людина пише в Instagram, а потім у Telegram, агент бачить одну розмову.",
-    "arch.c2.t": "Обмежений доступ до бази",
-    "arch.c2.d": "У кожного агента є список таблиць і полів, які йому можна. До решти він не дістане.",
-    "arch.c3.t": "Спершу підтвердження",
-    "arch.c3.d": "Перед зміною даних чи першим повідомленням новій людині агент питає мене в Telegram.",
-    "pr.kicker": "Інші проєкти",
-    "pr.title": "Поза AgentUp",
-    "su.badge": "Версія 0.1 · Windows",
-    "su.t": "Sufler: AI-суфлер для відеодзвінків",
-    "su.hook": "Застосунок для Windows, який слухає дзвінок у Zoom, Meet чи Teams і показує коротку відповідь під вебкамерою. Під час дзвінка клавіатуру не чіпаєш, тож коли відповідати, застосунок вирішує сам.",
-    "su.n3": "від кінця фрази до тексту, розпізнавання без інтернету",
-    "su.n4": "помилок у словах англійською, російською та українською",
-    "su.n6": "до перших слів відповіді на першому живому дзвінку",
-    "su.b1.t": "Чує обидві сторони",
-    "su.b1.d": "Захоплює звук системи й мікрофон. На колонках ноутбука мікрофон чує й співрозмовника, тому я написав свій фільтр луни, який порівнює два канали.",
-    "su.b3.t": "Розпізнавання без інтернету",
-    "su.b3.d": "NVIDIA Parakeet через sherpa-onnx. Звук не залишає ноутбук, і платити за хвилини не треба.",
-    "su.b4.t": "Розуміє, коли відповідати",
-    "su.b4.d": "Модель позначає кожну фразу: нове питання, те саме ще раз, балачки чи незакінчена думка. «Повторіть, будь ласка» не замінює відповідь.",
-    "su.b5.t": "Не видно в демонстрації екрана",
-    "su.b5.d": "Відповідь у маленькій капсулі під камерою. Windows не показує її в трансляції екрана.",
-    "su.b6.t": "Ваші матеріали",
-    "su.b6.d": "Можна додати PDF, Word, PowerPoint, Excel і фото конспектів, і відповіді будуть з них.",
-    "su.note": "<strong>Стан.</strong> Інсталятор вийшов і оновлюється сам. Поки що пробував лише на одному короткому справжньому дзвінку, і частина відповідей прийшла пізніше за 2 секунди, на які я ціляю. Zoom і Teams ще не перевіряв.",
-    "se.badge": "Працює на реальному рахунку",
-    "se.t": "Sentinel: алгоритмічна торгова система",
-    "se.hook": "Торгові боти, що самі працюють на сервері. Стратегія йде в роботу, лише якщо вона працює й на роках даних, на яких її не налаштовували. Основний бот торгує реальний рахунок через MetaTrader 5.",
-    "se.n1": "стратегії працюють наживо",
-    "se.n2": "розбіжностей між бектестом і ботом на ~1 300 відтворених угод",
-    "se.n4": "на Linux-сервері, стежу через Telegram",
-    "se.b1.t": "Перевірка на нових роках",
-    "se.b1.d": "Налаштування підбираю на старших роках, результат перевіряю на новіших. Кожне правило ще порівнюю з випадковими сигналами.",
-    "se.b2.t": "Дані перевірені двічі",
-    "se.b2.d": "Кожне джерело звіряю з другим. Так знайшов зсув часу на годину й історію індексу, яка частково була іншим індексом.",
-    "se.b3.t": "Той самий код у тесті й наживо",
-    "se.b3.d": "Бектест і бот використовують один модуль правил. Після кожної зміни проганяю історію через бота, і він має збігтися з бектестом угода в угоду.",
-    "se.b4.t": "Правила проп-фірми в коді",
-    "se.b4.d": "Ліміти збитку, обмеження позицій і вікна новин перевіряються перед кожною заявкою. MetaTrader 5 працює під Wine на Linux-сервері.",
-    "se.note": "<strong>Стан.</strong> На сервері працюють три стратегії, одна з них на реальному рахунку проп-фірми, і кожна ще працює як паперовий бот для порівняння. Пробував перенести правила на інші ринки: жоден із 66 варіантів не витримав, тож вони лишаються там, де працюють. Сигнали й параметри навмисно не публікую.",
-    "np.badge": "Сайт",
-    "np.link": "код на GitHub ↗",
-    "np.t": "Nice Park: лендинг для таксопарку",
-    "np.hook": "Сторінка для київського таксопарку, який шукає водіїв: калькулятор заробітку, умови, правила для водіїв, FAQ і форма заявки. На телефоні кнопка дзвінка завжди внизу екрана.",
-    "exp.kicker": "Досвід",
-    "exp.title": "Хронологія",
-    "exp.since": "Травень 2026",
-    "exp.now": "зараз",
-    "exp.1.t": "AgentUp, засновник і розробник",
-    "exp.1.d": "AI-агенти, сайт, кабінет клієнта й база даних, усе зробив сам.",
-    "exp.3.t": "Sufler",
-    "exp.3.d": "Десктопний застосунок для Windows, що підказує відповіді під час відеодзвінків.",
-    "exp.4.t": "Sentinel",
-    "exp.4.d": "Торгові боти на Linux-сервері. Три стратегії працюють наживо, одна торгує реальний рахунок через MetaTrader 5.",
-    "exp.2.t": "Вивчення AI-автоматизації",
-    "exp.2.d": "LLM API, n8n, LangGraph, Supabase і деплой на сервер, здебільшого на власних невеликих проєктах.",
-    "contact.title": "Контакти",
-    "contact.sub": "Відкритий до роботи з AI-автоматизації та розробки, віддалено або в Києві.",
-    "footer": "© 2026 Андрій Соколов"
-  }
-};
-
-let curLang = "en";
-const EN_SNAPSHOT = {};
-
-function snapshotEN() {
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    EN_SNAPSHOT[el.getAttribute("data-i18n")] = el.innerHTML;
-  });
-}
-
-function setLang(lang) {
-  curLang = lang;
-  const dict = lang === "en" ? EN_SNAPSHOT : I18N[lang];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
-  });
-  document.documentElement.lang = lang === "uk" ? "uk" : "en";
-  const cv = document.getElementById("cvBtn");
-  if (cv) cv.href = lang === "uk" ? "cv/Andrii-Sokolov-CV-UA.pdf" : "cv/Andrii-Sokolov-CV-EN.pdf";
-  document.getElementById("langEN").classList.toggle("on", lang === "en");
-  document.getElementById("langUK").classList.toggle("on", lang === "uk");
-  try { localStorage.setItem("portfolio-lang", lang); } catch (e) {}
-}
-
-/* ============ theme ============ */
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute("data-theme") || "light";
-  const next = cur === "light" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", next);
-  document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
-  try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
-}
-
-/* ============ init ============ */
-(function init() {
-  snapshotEN();
-  let savedLang = "en", savedTheme = "light";
-  try {
-    savedLang = localStorage.getItem("portfolio-lang") || "en";
-    savedTheme = localStorage.getItem("portfolio-theme") || "light";
-  } catch (e) {}
-  document.documentElement.setAttribute("data-theme", savedTheme);
-  document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
-  if (savedLang !== "en") setLang(savedLang);
-})();
-</script>
-
+</main>
+<script src="app.js"></script>
 </body>
 </html>
