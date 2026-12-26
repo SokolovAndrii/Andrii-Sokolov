@@ -25,7 +25,6 @@ All projects were made with AI.
 - **[Sufler](https://github.com/SokolovAndrii/sufler-app)**: a prompter for video calls on Windows and Mac. Recognises the question and shows a short answer under the webcam.
 - **[AgentUp](https://agentup.agency)**: an AI automation agency. 3D website, client account with payments, 11 AI agents.
 - **Algorithms**: run on the exchange in real time.
-- **[Nice Park](./nice-park)**: landing page for a Kyiv taxi fleet. Next.js, TypeScript, Tailwind CSS.
 
 ## About this repository
 
