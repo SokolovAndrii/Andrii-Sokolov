@@ -39,15 +39,27 @@ nav a:hover{color:var(--ink)}
 .btn:hover{background:#363b42}
 
 .skills{background:var(--soft);padding-block:clamp(44px,5.5vw,72px)}
-.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,52px);margin-top:28px}
+.core{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px);margin-top:28px}
 .core p{margin-top:8px;font-size:16px;color:var(--grey)}
 .table{margin-top:40px}
 .table div{display:grid;grid-template-columns:300px minmax(0,1fr);gap:2px 32px;padding:12px 0;border-top:1px solid var(--line)}
 .table dt{font-weight:600}
 .table dd{color:var(--grey)}
 
-.how,.project{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px 32px;align-items:start;padding-block:clamp(44px,5.5vw,72px)}
-.how p{max-width:66ch}
+.project{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px 32px;align-items:start;padding-block:clamp(44px,5.5vw,72px)}
+.security{padding-block:clamp(44px,5.5vw,72px)}
+.security .lead{margin-top:16px}
+.security .facts{margin-top:36px}
+.security .facts dt{max-width:30ch}
+.security h3{margin-top:44px}
+.security .table{margin-top:16px}
+.security .note{margin-top:24px;max-width:66ch}
+.how{background:var(--soft);padding-block:clamp(44px,5.5vw,72px)}
+.how p{margin-top:10px;color:var(--grey)}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:8px;font-size:16px}
 .project{border-top:1px solid var(--line)}
 .side{position:sticky;top:84px;display:grid;gap:8px;font-size:16px;color:var(--grey)}
 .side h2{color:var(--ink);margin-bottom:4px}
@@ -78,8 +90,8 @@ figcaption{margin-top:10px}
 .ways small{display:block;font-size:14px;font-weight:400;color:var(--grey)}
 
 @media(max-width:860px){
-  .table div,.how,.project,.core{grid-template-columns:minmax(0,1fr)}
-  .how{gap:16px}
+  .table div,.project,.core{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .side{position:static}
   .stack{max-width:none}
 }
@@ -92,5 +104,6 @@ figcaption{margin-top:10px}
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero img{width:168px;order:-1}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.security .facts{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
